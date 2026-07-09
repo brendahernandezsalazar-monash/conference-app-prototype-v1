@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HAPS Regional Melbourne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Conference App Prototype</p>
+          <div class="hero__brand">
+            <img class="hero__logo" src="./haps-logo.gif" alt="HAPS logo">
+            <div>
+              <h1>HAPS Regional Melbourne</h1>
+              <p class="hero__text">
+                Think Curiously. Create Boldly.<br>
+                Reflect Deeply. Connect Globally.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="hero__status">
+          <div class="hero__orb hero__orb--blue"></div>
+          <div class="hero__orb hero__orb--gold"></div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="panel panel--sidebar">
+          <div id="auth-panel"></div>
+          <div id="sidebar-nav"></div>
+        </aside>
+
+        <section class="content">
+          <div class="cards">
+            <article class="card card--primary">
+              <p class="card__label">Now On</p>
+              <h2 id="now-on-title">Loading current session...</h2>
+              <p id="now-on-location" class="card__meta"></p>
+            </article>
+
+            <article class="card card--accent">
+              <p class="card__label">Badges Collected</p>
+              <h2 id="badge-count">0</h2>
+              <p id="badge-points" class="card__meta">0 points so far</p>
+            </article>
+          </div>
+
+          <div id="flash-message" class="flash-message hidden" role="status" aria-live="polite"></div>
+
+          <div id="home-section" class="view-section">
+            <section class="panel">
+              <div class="panel__header">
+                <div>
+                  <p class="eyebrow">Live Program</p>
+                  <h2>Current Session</h2>
+                </div>
+              </div>
+              <div id="current-session-detail" class="session-highlight"></div>
+            </section>
+          </div>
+
+          <section id="program-section" class="panel view-section hidden">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Full Schedule</p>
+                <h2>Conference Program</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Session</th>
+                    <th>Location</th>
+                  </tr>
+                </thead>
+                <tbody id="program-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="badge-section" class="panel view-section hidden">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Badge Hunt</p>
+                <h2>Claim a Badge</h2>
+              </div>
+            </div>
+            <p id="qr-status" class="helper-text"></p>
+            <form id="badge-form" class="badge-form">
+              <label for="badge-code">Badge code</label>
+              <div class="badge-form__row">
+                <input id="badge-code" name="badge-code" type="text" placeholder="POSTER01">
+                <button type="submit">Claim badge</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Badge</th>
+                    <th>Type</th>
+                    <th>Code</th>
+                    <th>Points</th>
+                  </tr>
+                </thead>
+                <tbody id="badges-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="progress-section" class="panel view-section hidden">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">My Progress</p>
+                <h2>Claimed Badges</h2>
+              </div>
+            </div>
+            <div id="progress-summary" class="helper-text"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Badge</th>
+                    <th>Type</th>
+                    <th>Claimed At</th>
+                    <th>Points</th>
+                  </tr>
+                </thead>
+                <tbody id="claims-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
